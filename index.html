@@ -1,0 +1,721 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes" />
+  <meta name="theme-color" content="#060608" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="BGMS" />
+  <link rel="apple-touch-icon" href="./1000273764.png" />
+  <link rel="manifest" href="./manifest.json" />
+  <title>BGMS - Best Gaming Mobile Sensitivity</title>
+  <style>
+    :root {
+      --bg-dark: #060608;
+      --gold-light: #ffe885;
+      --gold-main: #d4af37;
+      --gold-dark: #996515;
+      --text-main: #ffffff;
+      --text-muted: #b0b7c3;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Roboto, Arial, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      font-size: 17px;
+    }
+
+    body {
+      background-color: var(--bg-dark);
+      background-image:
+        radial-gradient(circle at 50% 0%, rgba(212, 175, 55, 0.2), transparent 60%),
+        repeating-linear-gradient(45deg, rgba(255,255,255,0.02) 0px, rgba(255,255,255,0.02) 2px, transparent 2px, transparent 8px);
+      color: var(--text-main);
+      min-height: 100vh;
+      padding: 18px 15px 50px;
+      overflow-x: hidden;
+    }
+
+    @keyframes liveGoldFlow {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    .gold-border-live {
+      border-radius: 18px;
+      padding: 2px;
+      background: linear-gradient(120deg, #5c3d08, #d4af37, #fff1a8, #b8860b, #5c3d08);
+      background-size: 300% 300%;
+      animation: liveGoldFlow 4s ease infinite;
+      margin-bottom: 18px;
+    }
+
+    .card-inner {
+      background: linear-gradient(180deg, #13141c 0%, #090a0d 100%);
+      border-radius: 16px;
+      padding: 18px;
+    }
+
+    .header {
+      text-align: center;
+      margin-bottom: 18px;
+    }
+
+    .logo-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 74px;
+      height: 74px;
+      border-radius: 20px;
+      background: linear-gradient(135deg, #1f1909, #09090b);
+      border: 2.5px solid var(--gold-main);
+      box-shadow: 0 0 22px rgba(212, 175, 55, 0.4);
+      margin-bottom: 10px;
+    }
+
+    .logo-badge span {
+      font-size: 22px;
+      font-weight: 900;
+      letter-spacing: 1.5px;
+      color: var(--gold-light);
+    }
+
+    .app-title {
+      font-size: 30px;
+      font-weight: 900;
+      letter-spacing: 3px;
+      color: var(--gold-light);
+      line-height: 1.15;
+    }
+
+    .app-subtitle {
+      font-size: 13px;
+      letter-spacing: 1.8px;
+      text-transform: uppercase;
+      color: var(--gold-main);
+      font-weight: 700;
+      margin-top: 4px;
+    }
+
+    .select-heading {
+      text-align: center;
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--gold-light);
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+
+    .game-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .game-card {
+      border-radius: 18px;
+      padding: 2px;
+      background: linear-gradient(135deg, #6e4b0c, #ffd700, #8a6012);
+      cursor: pointer;
+      transition: transform 0.15s;
+    }
+
+    .game-card:active {
+      transform: scale(0.96);
+    }
+
+    .game-card-inner {
+      background: linear-gradient(180deg, #161822 0%, #0a0b0f 100%);
+      border-radius: 16px;
+      padding: 22px 12px;
+      text-align: center;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .game-tag {
+      font-size: 11px;
+      font-weight: 800;
+      color: #34d399;
+      background: rgba(16, 185, 129, 0.15);
+      border: 1px solid #10b981;
+      padding: 3px 10px;
+      border-radius: 20px;
+      margin-bottom: 10px;
+      letter-spacing: 0.8px;
+    }
+
+    .game-name {
+      font-size: 19px;
+      font-weight: 900;
+      color: var(--gold-light);
+      letter-spacing: 1px;
+      line-height: 1.2;
+    }
+
+    .game-desc {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 6px;
+      font-weight: 600;
+    }
+
+    .top-nav-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .btn-back {
+      background: #14161f;
+      border: 1.5px solid var(--gold-main);
+      color: var(--gold-light);
+      padding: 9px 14px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .active-game-pill {
+      background: linear-gradient(90deg, #b8860b, #ffd700);
+      color: #060608;
+      padding: 9px 16px;
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 900;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      box-shadow: 0 0 15px rgba(212, 175, 55, 0.4);
+    }
+
+    .tg-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      width: 100%;
+      padding: 14px 16px;
+      margin-top: 10px;
+      border-radius: 14px;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 900;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: #ffe885;
+      background: linear-gradient(135deg, #0d1d33 0%, #12141d 100%);
+      border: 1.5px solid #d4af37;
+      box-shadow: 0 0 16px rgba(212, 175, 55, 0.28);
+    }
+
+    .label {
+      display: block;
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      color: var(--gold-light);
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    .input-box {
+      width: 100%;
+      background: #07080b;
+      border: 1.5px solid rgba(212, 175, 55, 0.45);
+      color: #fff;
+      padding: 14px 15px;
+      border-radius: 12px;
+      font-size: 16px;
+      outline: none;
+    }
+
+    .chip-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .chip {
+      background: #08090d;
+      border: 1.5px solid rgba(255, 255, 255, 0.16);
+      color: var(--text-muted);
+      padding: 13px 6px;
+      border-radius: 12px;
+      text-align: center;
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .chip.active {
+      background: linear-gradient(135deg, rgba(212, 175, 55, 0.38), rgba(153, 101, 21, 0.5));
+      border-color: var(--gold-light);
+      color: #fff;
+      box-shadow: 0 0 12px rgba(212, 175, 55, 0.35);
+    }
+
+    .btn-generate {
+      width: 100%;
+      padding: 17px;
+      border: none;
+      border-radius: 14px;
+      font-size: 16px;
+      font-weight: 900;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+      color: #09090b;
+      background: linear-gradient(90deg, #b8860b, #ffd700, #fff099, #d4af37);
+      cursor: pointer;
+      box-shadow: 0 4px 22px rgba(212, 175, 55, 0.5);
+    }
+
+    #resultsSection {
+      display: none;
+      margin-top: 22px;
+    }
+
+    .device-banner {
+      text-align: center;
+      font-size: 14px;
+      color: var(--gold-light);
+      font-weight: 800;
+      margin-bottom: 8px;
+      padding: 11px;
+      background: rgba(212, 175, 55, 0.12);
+      border-radius: 12px;
+      border: 1.5px solid rgba(212, 175, 55, 0.35);
+    }
+
+    .tuning-note {
+      text-align: center;
+      font-size: 12px;
+      color: #34d399;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 16px;
+      background: #0b0c10;
+      padding: 6px;
+      border-radius: 14px;
+      border: 1.5px solid rgba(212, 175, 55, 0.35);
+    }
+
+    .tab-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      padding: 12px 4px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 900;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+
+    .tab-btn.active {
+      background: linear-gradient(135deg, #d4af37, #996515);
+      color: #060608;
+    }
+
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+
+    .stat-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      font-size: 15px;
+    }
+
+    .stat-val {
+      font-weight: 800;
+      color: var(--gold-light);
+      background: rgba(212, 175, 55, 0.16);
+      padding: 5px 12px;
+      border-radius: 8px;
+      border: 1px solid rgba(212, 175, 55, 0.4);
+      font-size: 14px;
+    }
+
+    .sensi-item { margin-bottom: 15px; }
+
+    .sensi-top {
+      display: flex;
+      justify-content: space-between;
+      font-size: 14px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .sensi-num {
+      color: var(--gold-light);
+      font-size: 15px;
+      font-weight: 900;
+    }
+
+    .bar-track {
+      width: 100%;
+      height: 9px;
+      background: #1a1c24;
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #996515, #ffd700);
+      border-radius: 8px;
+    }
+
+    .safe-footer {
+      text-align: center;
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 20px;
+      line-height: 1.5;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- SCREEN 1: 4 GAME SELECTION -->
+  <div id="gameSelectScreen">
+    <div class="header">
+      <div class="logo-badge"><span>BGMS</span></div>
+      <div class="app-title">BGMS PRO</div>
+      <div class="app-subtitle">Best Gaming Mobile Sensitivity</div>
+    </div>
+
+    <div class="select-heading">Select Your Game Version</div>
+
+    <div class="game-grid">
+      <div class="game-card" onclick="openGame('bgmi')">
+        <div class="game-card-inner">
+          <span class="game-tag">UPDATE 4.7</span>
+          <div class="game-name">BGMI</div>
+          <div class="game-desc">India Official</div>
+        </div>
+      </div>
+
+      <div class="game-card" onclick="openGame('pubg_global')">
+        <div class="game-card-inner">
+          <span class="game-tag">UPDATE 4.7</span>
+          <div class="game-name">PUBG GLOBAL</div>
+          <div class="game-desc">Global Edition</div>
+        </div>
+      </div>
+
+      <div class="game-card" onclick="openGame('bgmi_air')">
+        <div class="game-card-inner">
+          <span class="game-tag">UPDATE 4.7</span>
+          <div class="game-name">BGMI AIR</div>
+          <div class="game-desc">Lite / Smooth</div>
+        </div>
+      </div>
+
+      <div class="game-card" onclick="openGame('pubg_kr')">
+        <div class="game-card-inner">
+          <span class="game-tag">UPDATE 4.7</span>
+          <div class="game-name">PUBG KR</div>
+          <div class="game-desc">Korea Version</div>
+        </div>
+      </div>
+    </div>
+
+    <a href="https://t.me/BGMSpro" target="_blank" rel="noopener" class="tg-btn">
+      JOIN TELEGRAM CHANNEL (@BGMSpro)
+    </a>
+
+    <div class="safe-footer">
+      <strong>100% Safe Anti-Ban Tool:</strong> Zero game file modification. Device-calibrated sensitivity presets for BGMI, PUBG Global, BGMI Air & PUBG KR.
+    </div>
+  </div>
+
+  <!-- SCREEN 2: SENSITIVITY & GRAPHICS GENERATOR -->
+  <div id="generatorScreen" style="display: none;">
+    <div class="top-nav-bar">
+      <button type="button" class="btn-back" onclick="goBack()">← GAMES</button>
+      <div class="active-game-pill" id="activeGameHeader">BGMI 4.7</div>
+    </div>
+
+    <div class="header" style="margin-bottom: 14px;">
+      <div class="app-title" id="mainGameTitle" style="font-size: 26px;">BGMI 4.7</div>
+      <div class="app-subtitle" id="mainGameSub">PRO SENSITIVITY & GRAPHICS</div>
+    </div>
+
+    <div class="gold-border-live">
+      <div class="card-inner">
+        <label class="label">1. Phone Model (Android / iOS)</label>
+        <input type="text" id="phoneModel" class="input-box" placeholder="e.g. Poco X5 5G, iPhone 15, iQOO Neo 9..." />
+
+        <div style="margin-top: 16px;">
+          <label class="label">2. Select RAM</label>
+          <div class="chip-grid" id="ramGroup">
+            <div class="chip" data-val="3" onclick="selectChip('ramGroup', this)">3 GB</div>
+            <div class="chip" data-val="4" onclick="selectChip('ramGroup', this)">4 GB</div>
+            <div class="chip" data-val="6" onclick="selectChip('ramGroup', this)">6 GB</div>
+            <div class="chip active" data-val="8" onclick="selectChip('ramGroup', this)">8 GB</div>
+            <div class="chip" data-val="12" onclick="selectChip('ramGroup', this)">12 GB</div>
+            <div class="chip" data-val="16" onclick="selectChip('ramGroup', this)">16 GB</div>
+          </div>
+        </div>
+
+        <div style="margin-top: 16px;">
+          <label class="label">3. Select Storage</label>
+          <div class="chip-grid" id="storageGroup">
+            <div class="chip" data-val="64" onclick="selectChip('storageGroup', this)">64 GB</div>
+            <div class="chip active" data-val="128" onclick="selectChip('storageGroup', this)">128 GB</div>
+            <div class="chip" data-val="256" onclick="selectChip('storageGroup', this)">256 GB</div>
+          </div>
+        </div>
+
+        <div style="margin-top: 16px;">
+          <label class="label">4. Target FPS</label>
+          <div class="chip-grid" id="fpsGroup">
+            <div class="chip" data-val="30" onclick="selectChip('fpsGroup', this)">30 FPS</div>
+            <div class="chip" data-val="40" onclick="selectChip('fpsGroup', this)">40 FPS</div>
+            <div class="chip active" data-val="60" onclick="selectChip('fpsGroup', this)">60 FPS</div>
+            <div class="chip" data-val="90" onclick="selectChip('fpsGroup', this)">90 FPS</div>
+            <div class="chip" data-val="120" onclick="selectChip('fpsGroup', this)">120 FPS</div>
+          </div>
+        </div>
+
+        <div style="margin-top: 20px;">
+          <button type="button" class="btn-generate" onclick="generateSettings()">GENERATE PRO SETTINGS</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="resultsSection">
+      <div class="device-banner" id="deviceSummary"></div>
+      <div class="tuning-note" id="tuningNote"></div>
+
+      <div class="tabs">
+        <button type="button" class="tab-btn active" onclick="switchTab('gfxTab', this)">Graphics & Audio</button>
+        <button type="button" class="tab-btn" onclick="switchTab('camTab', this)">Camera & ADS</button>
+        <button type="button" class="tab-btn" onclick="switchTab('gyroTab', this)">Gyroscope</button>
+      </div>
+
+      <div id="gfxTab" class="tab-panel active">
+        <div class="gold-border-live"><div class="card-inner"><div class="label">Graphics Optimization</div><div id="gfxList"></div></div></div>
+        <div class="gold-border-live"><div class="card-inner"><div class="label">Pro Audio Settings</div><div id="audioList"></div></div></div>
+      </div>
+
+      <div id="camTab" class="tab-panel">
+        <div class="gold-border-live"><div class="card-inner"><div class="label">Camera Sensitivity (Free Look & Scope)</div><div id="cameraList"></div></div></div>
+        <div class="gold-border-live"><div class="card-inner"><div class="label">ADS Sensitivity (Zero-Recoil Spray)</div><div id="adsList"></div></div></div>
+      </div>
+
+      <div id="gyroTab" class="tab-panel">
+        <div class="gold-border-live"><div class="card-inner"><div class="label">Gyroscope Sensitivity (Always On)</div><div id="gyroList"></div></div></div>
+      </div>
+
+      <a href="https://t.me/BGMSpro" target="_blank" rel="noopener" class="tg-btn">
+        JOIN TELEGRAM CHANNEL (@BGMSpro)
+      </a>
+
+      <div class="safe-footer">
+        Set these values manually inside <strong>Settings › Sensitivity</strong> for rock-solid aim stability.
+      </div>
+    </div>
+  </div>
+
+  <script>
+    var selectedGame = 'bgmi';
+
+    var gameConfigs = {
+      bgmi: {
+        title: "BGMI 4.7",
+        sub: "BATTLEGROUNDS MOBILE INDIA",
+        factor: 1.00
+      },
+      pubg_global: {
+        title: "PUBG GLOBAL 4.7",
+        sub: "PUBG MOBILE GLOBAL EDITION",
+        factor: 0.97
+      },
+      bgmi_air: {
+        title: "BGMI AIR 4.7",
+        sub: "BGMI AIR OPTIMIZED EDITION",
+        factor: 1.04
+      },
+      pubg_kr: {
+        title: "PUBG KR 4.7",
+        sub: "PUBG MOBILE KOREA EDITION",
+        factor: 0.98
+      }
+    };
+
+    var cloudData = {
+      base_camera: { tpp_no_scope: 122, fpp_no_scope: 108, red_dot: 58, scope_2x: 40, scope_3x: 30, scope_4x: 22, scope_6x: 15, scope_8x: 11 },
+      base_ads: { tpp_no_scope: 112, fpp_no_scope: 98, red_dot: 54, scope_2x: 37, scope_3x: 27, scope_4x: 20, scope_6x: 14, scope_8x: 10 },
+      base_gyro: { tpp_no_scope: 355, fpp_no_scope: 345, red_dot: 325, scope_2x: 280, scope_3x: 238, scope_4x: 192, scope_6x: 112, scope_8x: 82 }
+    };
+
+    try {
+      fetch('./bgms_data.json?t=' + Date.now())
+        .then(function(r) { return r.json(); })
+        .then(function(d) {
+          if (d && d.base_gyro) {
+            cloudData.base_camera = d.base_camera || cloudData.base_camera;
+            cloudData.base_ads = d.base_ads || cloudData.base_ads;
+            cloudData.base_gyro = d.base_gyro || cloudData.base_gyro;
+          }
+        })
+        .catch(function() {});
+    } catch (e) {}
+
+    function openGame(gameKey) {
+      selectedGame = gameKey;
+      var cfg = gameConfigs[gameKey];
+      document.getElementById('activeGameHeader').innerText = cfg.title;
+      document.getElementById('mainGameTitle').innerText = cfg.title;
+      document.getElementById('mainGameSub').innerText = cfg.sub;
+
+      document.getElementById('resultsSection').style.display = 'none';
+      document.getElementById('gameSelectScreen').style.display = 'none';
+      document.getElementById('generatorScreen').style.display = 'block';
+      window.scrollTo(0, 0);
+    }
+
+    function goBack() {
+      document.getElementById('generatorScreen').style.display = 'none';
+      document.getElementById('gameSelectScreen').style.display = 'block';
+      window.scrollTo(0, 0);
+    }
+
+    function selectChip(groupId, el) {
+      var chips = document.getElementById(groupId).getElementsByClassName('chip');
+      for (var i = 0; i < chips.length; i++) { chips[i].classList.remove('active'); }
+      el.classList.add('active');
+    }
+
+    function getSelectedVal(groupId) {
+      var active = document.querySelector('#' + groupId + ' .chip.active');
+      return active ? parseInt(active.getAttribute('data-val'), 10) : 60;
+    }
+
+    function switchTab(tabId, btn) {
+      var panels = document.getElementsByClassName('tab-panel');
+      for (var i = 0; i < panels.length; i++) { panels[i].classList.remove('active'); }
+      var btns = document.getElementsByClassName('tab-btn');
+      for (var j = 0; j < btns.length; j++) { btns[j].classList.remove('active'); }
+      document.getElementById(tabId).classList.add('active');
+      btn.classList.add('active');
+    }
+
+    function renderBars(containerId, obj, factor, maxLimit) {
+      var labels = {
+        tpp_no_scope: "3rd Person No Scope",
+        fpp_no_scope: "1st Person No Scope",
+        red_dot: "Red Dot / Holo / Aim Assist",
+        scope_2x: "2x Scope",
+        scope_3x: "3x Scope",
+        scope_4x: "4x Scope / VSS",
+        scope_6x: "6x Scope",
+        scope_8x: "8x Scope"
+      };
+      var html = '';
+      for (var key in labels) {
+        var raw = Math.round(obj[key] * factor);
+        var val = Math.max(8, Math.min(maxLimit, raw));
+        var pct = Math.min(100, Math.round((val / maxLimit) * 100));
+        html += '<div class="sensi-item"><div class="sensi-top"><span>' + labels[key] + '</span><span class="sensi-num">' + val + '%</span></div><div class="bar-track"><div class="bar-fill" style="width:' + pct + '%"></div></div></div>';
+      }
+      document.getElementById(containerId).innerHTML = html;
+    }
+
+    function generateSettings() {
+      var cfg = gameConfigs[selectedGame];
+      var modelInput = document.getElementById('phoneModel').value;
+      var model = (modelInput && modelInput.trim()) ? modelInput.trim() : "Pro Gaming Device";
+      var ram = getSelectedVal('ramGroup');
+      var storage = getSelectedVal('storageGroup');
+      var fps = getSelectedVal('fpsGroup');
+
+      var isIOS = /iphone|ipad|ios/i.test(model);
+      var isHighTouch = /poco|iqoo|oneplus|rog|realme|redmi|xiaomi|nothing|samsung|galaxy|vivo|oppo|motorola|moto|pixel/i.test(model);
+
+      document.getElementById('deviceSummary').innerText = cfg.title + " • " + model.toUpperCase() + " • " + ram + "GB RAM • " + fps + " FPS";
+
+      var frameRateText = fps === 120 ? "Ultra Extreme (120 FPS)" : fps === 90 ? "90 FPS" : fps === 60 ? "Extreme (60 FPS)" : fps === 40 ? "Ultra (40 FPS)" : "High (30 FPS)";
+      var graphicsQuality = (ram >= 8 && fps >= 60) ? "Smooth (Competitive)" : "Smooth (Zero Lag)";
+      var antiAliasing = (ram >= 8 && !isIOS) ? "2x (Balanced)" : isIOS ? "2x (Metal Optimized)" : "Close (Save FPS)";
+      var audioQuality = (ram >= 6 && storage >= 128) ? "Ultra" : "High";
+
+      document.getElementById('gfxList').innerHTML =
+        '<div class="stat-row"><span>Game Version</span><span class="stat-val">' + cfg.title + '</span></div>' +
+        '<div class="stat-row"><span>Graphics</span><span class="stat-val">' + graphicsQuality + '</span></div>' +
+        '<div class="stat-row"><span>Frame Rate</span><span class="stat-val">' + frameRateText + '</span></div>' +
+        '<div class="stat-row"><span>Style</span><span class="stat-val">Colorful</span></div>' +
+        '<div class="stat-row"><span>Anti-Aliasing</span><span class="stat-val">' + antiAliasing + '</span></div>' +
+        '<div class="stat-row"><span>Shadows</span><span class="stat-val">Disable</span></div>';
+
+      document.getElementById('audioList').innerHTML =
+        '<div class="stat-row"><span>Sound Quality</span><span class="stat-val">' + audioQuality + '</span></div>' +
+        '<div class="stat-row"><span>Master Volume</span><span class="stat-val">100%</span></div>' +
+        '<div class="stat-row"><span>SFX (Footsteps)</span><span class="stat-val">95%</span></div>';
+
+      // Device-specific calibration
+      var factor = cfg.factor;
+      var profileLabel = "Balanced Touch & Gyro Calibration";
+
+      if (isIOS) {
+        factor -= 0.05;
+        profileLabel = "iOS High-Precision Touch & Apple Gyro Tuned";
+      } else if (isHighTouch && ram >= 8) {
+        factor -= 0.02;
+        profileLabel = "High Touch-Sampling Android Sensor Tuned";
+      } else if (ram <= 4) {
+        factor += 0.07;
+        profileLabel = "Low-RAM Touch Boost & Recoil Assist Tuned";
+      }
+
+      if (fps <= 40) {
+        factor += 0.06;
+      } else if (fps >= 90) {
+        factor -= 0.03;
+      }
+
+      document.getElementById('tuningNote').innerText = "✓ " + profileLabel;
+
+      renderBars('cameraList', cloudData.base_camera, factor, 300);
+      renderBars('adsList', cloudData.base_ads, factor, 300);
+      renderBars('gyroList', cloudData.base_gyro, factor, 400);
+
+      var resBox = document.getElementById('resultsSection');
+      resBox.style.display = 'block';
+      window.scrollTo({ top: resBox.offsetTop - 12, behavior: 'smooth' });
+    }
+
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('./sw.js').catch(function() {});
+    }
+  </script>
+</body>
+</html>
