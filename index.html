@@ -7,6 +7,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="BGMS" />
+  <link rel="apple-touch-icon" href="./1000273764.png" />
   <link rel="manifest" href="./manifest.json" />
   <title>BGMS - Best Gaming Mobile Sensitivity</title>
   <style>
@@ -508,7 +509,20 @@
       });
 
     function setupChips(groupId) {
-      const chips = document.querySelectorAll(`#${groupId} .chip`); chips.forEach(chip => { chip.addEventListener('click', () => { chips.forEach(c => c.classList.remove('active')); chip.classList.add('active'); }); }); } setupChips('ramGroup'); setupChips('storageGroup'); setupChips('fpsGroup');  function getSelectedVal(groupId) { return parseInt(document.querySelector(`#${groupId} .chip.active`).dataset.val);
+      const chips = document.querySelectorAll(`#${groupId} .chip`);
+      chips.forEach(chip => {
+        chip.addEventListener('click', () => {
+          chips.forEach(c => c.classList.remove('active'));
+          chip.classList.add('active');
+        });
+      });
+    }
+    setupChips('ramGroup');
+    setupChips('storageGroup');
+    setupChips('fpsGroup');
+
+    function getSelectedVal(groupId) {
+      return parseInt(document.querySelector(`#${groupId} .chip.active`).dataset.val);
     }
 
     function switchTab(tabId, btn) {
@@ -552,7 +566,7 @@
       const fps = getSelectedVal('fpsGroup');
       const isIOS = /iphone|ipad|ios/i.test(model);
 
-      document.getElementById('deviceSummary').innerText = `${model.toUpperCase()} •${ram}GB RAM • ${storage}GB • ${fps} FPS`;
+      document.getElementById('deviceSummary').innerText = `${model.toUpperCase()} • ${ram}GB RAM • ${storage}GB • ${fps} FPS`;
 
       let frameRateText = fps === 120 ? "Ultra Extreme (120 FPS)" : fps === 90 ? "90 FPS" : fps === 60 ? "Extreme (60 FPS)" : fps === 40 ? "Ultra (40 FPS)" : "High (30 FPS)";
       let graphicsQuality = (ram >= 8 && fps >= 60) ? "Smooth (Competitive)" : "Smooth (Zero Lag)";
@@ -572,5 +586,38 @@
         <div class="stat-row"><span>Sound Quality</span><span class="stat-val">${audioQuality}</span></div>
         <div class="stat-row"><span>Master Volume</span><span class="stat-val">100%</span></div>
         <div class="stat-row"><span>SFX (Footsteps)</span><span class="stat-val">95%</span></div>
-        <div class="stat-
-  
+        <div class="stat-row"><span>Microphone & Speaker</span><span class="stat-val">85%</span></div>
+      `;
+
+      let factor = 1.0;
+      if (fps <= 40) factor += 0.08;
+      if (fps >= 90) factor -= 0.04;
+      if (ram <= 4) factor += 0.05;
+      if (isIOS) factor -= 0.03;
+
+      renderBars('cameraList', cloudData.base_camera, factor, 300);
+      renderBars('adsList', cloudData.base_ads, factor, 300);
+      renderBars('gyroList', cloudData.base_gyro, factor, 400);
+
+      const codeSuffix = `${fps}${ram}${storage.toString().slice(0,1)}`;
+      document.getElementById('shareCodeText').innerText = `${cloudData.share_code_prefix}-${codeSuffix}`;
+
+      document.getElementById('resultsSection').style.display = 'block';
+      document.getElementById('resultsSection').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function copyCode() {
+      const code = document.getElementById('shareCodeText').innerText;
+      navigator.clipboard.writeText(code);
+      const btn = document.querySelector('.btn-copy');
+      btn.innerText = "COPIED!";
+      setTimeout(() => btn.innerText = "COPY CODE", 2000);
+    }
+
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('./sw.js');
+    }
+  </script>
+</body>
+</html>
+
