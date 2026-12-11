@@ -1,0 +1,10 @@
+{
+  "name": "BGMS - Best Gaming Mobile Sensitivity",
+  "short_name": "BGMS",
+  "description": "Pro Graphics, Audio & Gyroscope Sensitivity Generator for BGMI",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#060608",
+  "theme_color": "#d4af37",
+  "orientation": "portrait"
+}
