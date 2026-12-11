@@ -1,0 +1,35 @@
+{
+  "update_version": "BGMI LATEST UPDATE SYNCED",
+  "update_note": "Optimized for latest recoil pattern & zero-lag frame stability.",
+  "share_code_prefix": "7384-9102-4829",
+  "base_camera": {
+    "tpp_no_scope": 120,
+    "fpp_no_scope": 105,
+    "red_dot": 60,
+    "scope_2x": 42,
+    "scope_3x": 32,
+    "scope_4x": 24,
+    "scope_6x": 16,
+    "scope_8x": 12
+  },
+  "base_ads": {
+    "tpp_no_scope": 115,
+    "fpp_no_scope": 100,
+    "red_dot": 55,
+    "scope_2x": 38,
+    "scope_3x": 28,
+    "scope_4x": 21,
+    "scope_6x": 14,
+    "scope_8x": 10
+  },
+  "base_gyro": {
+    "tpp_no_scope": 360,
+    "fpp_no_scope": 350,
+    "red_dot": 330,
+    "scope_2x": 285,
+    "scope_3x": 240,
+    "scope_4x": 195,
+    "scope_6x": 115,
+    "scope_8x": 85
+  }
+}
