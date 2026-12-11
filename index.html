@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#060608" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="BGMS" />
+  <link rel="apple-touch-icon" href="./1000273764.png" />
+  <link rel="manifest" href="./manifest.json" />
+  <title>BGMS - Best Gaming Mobile Sensitivity</title>
+  <style>
+    :root {
+      --bg-dark: #060608;
+      --gold-light: #ffe885;
+      --gold-main: #d4af37;
+      --gold-dark: #996515;
+      --text-main: #f5f5f7;
+      --text-muted: #9ca3af;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Roboto, Arial, sans-serif; -webkit-tap-highlight-color: transparent; }
+    body {
+      background-color: var(--bg-dark);
+      background-image: radial-gradient(circle at 50% 0%, rgba(212, 175, 55, 0.16), transparent 55%);
+      color: var(--text-main);
+      min-height: 100vh;
+      padding: 16px 14px 44px;
+      overflow-x: hidden;
+    }
+    @keyframes liveGoldFlow {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+    .gold-border-live {
+      border-radius: 16px;
+      padding: 1.5px;
+      background: linear-gradient(120deg, #5c3d08, #d4af37, #fff1a8, #b8860b, #5c3d08);
+      background-size: 300% 300%;
+      animation: liveGoldFlow 4s ease infinite;
+      margin-bottom: 16px;
+    }
+    .card-inner { background: linear-gradient(180deg, #12131a 0%, #0a0b0e 100%); border-radius: 14.5px; padding: 16px; }
+    .header { text-align: center; margin-bottom: 16px; }
+    .logo-badge {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 64px; height: 64px; border-radius: 18px;
+      background: linear-gradient(135deg, #1a1508, #09090b);
+      border: 2px solid var(--gold-main);
+      box-shadow: 0 0 18px rgba(212, 175, 55, 0.35);
+      margin-bottom: 8px;
+    }
+    .logo-badge span { font-size: 19px; font-weight: 900; letter-spacing: 1.5px; color: var(--gold-light); }
+    .app-title { font-size: 26px; font-weight: 900; letter-spacing: 3px; color: var(--gold-light); }
+    .app-subtitle { font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: var(--gold-main); margin-top: 2px; }
+    .badges-row { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+    .pill-badge { font-size: 10px; font-weight: 700; padding: 4px 10px; border-radius: 20px; text-transform: uppercase; }
+    .pill-sync { background: rgba(16, 185, 129, 0.14); border: 1px solid #10b981; color: #34d399; }
+    .pill-safe { background: rgba(212, 175, 55, 0.14); border: 1px solid var(--gold-main); color: var(--gold-light); }
+    .tg-btn {
+      display: flex; align-items: center; justify-content: center; gap: 8px;
+      width: 100%; padding: 12px 14px; margin-top: 12px; border-radius: 12px;
+      text-decoration: none; font-size: 12px; font-weight: 800; letter-spacing: 1px;
+      text-transform: uppercase; color: #ffe885;
+      background: linear-gradient(135deg, #0c192c 0%, #11131a 100%);
+      border: 1px solid #d4af37; box-shadow: 0 0 14px rgba(212, 175, 55, 0.25);
+    }
+    .label { display: block; font-size: 11px; font-weight: 700; letter-spacing: 1.2px; color: var(--gold-light); text-transform: uppercase; margin-bottom: 8px; }
+    .input-box { width: 100%; background: #07080b; border: 1px solid rgba(212, 175, 55, 0.4); color: #fff; padding: 12px 14px; border-radius: 10px; font-size: 14px; outline: none; }
+    .chip-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .chip-grid.fps-grid { grid-template-columns: repeat(5, 1fr); }
+    .chip { background: #08090d; border: 1px solid rgba(255, 255, 255, 0.14); color: var(--text-muted); padding: 11px 4px; border-radius: 10px; text-align: center; font-size: 12px; font-weight: 700; cursor: pointer; }
+    .chip.active { background: linear-gradient(135deg, rgba(212, 175, 55, 0.35), rgba(153, 101, 21, 0.45)); border-color: var(--gold-light); color: #fff; }
+    .btn-generate {
+      width: 100%; padding: 15px; border: none; border-radius: 12px;
+      font-size: 15px; font-weight: 900; letter-spacing: 1.5px; text-transform: uppercase;
+      color: #09090b; background: linear-gradient(90deg, #b8860b, #ffd700, #fff099, #d4af37);
+      cursor: pointer; box-shadow: 0 4px 20px rgba(212, 175, 55, 0.45);
+    }
+    #resultsSection { display: none; margin-top: 20px; }
+    .device-banner { text-align: center; font-size: 12px; color: var(--gold-light); font-weight: 800; margin-bottom: 12px; padding: 8px; background: rgba(212, 175, 55, 0.1); border-radius: 10px; border: 1px solid rgba(212, 175, 55, 0.3); }
+    .tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-bottom: 14px; background: #0b0c10; padding: 5px; border-radius: 12px; border: 1px solid rgba(212, 175, 55, 0.3); }
+    .tab-btn { background: transparent; border: none; color: var(--text-muted); padding: 10px 4px; border-radius: 8px; font-size: 11px; font-weight: 800; text-transform: uppercase; cursor: pointer; }
+    .tab-btn.active { background: linear-gradient(135deg, #d4af37, #996515); color: #060608; }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+    .stat-row { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid rgba(255, 255, 255, 0.06); font-size: 13px; }
+    .stat-val { font-weight: 800; color: var(--gold-light); background: rgba(212, 175, 55, 0.14); padding: 4px 10px; border-radius: 6px; border: 1px solid rgba(212, 175, 55, 0.35); }
+    .sensi-item { margin-bottom: 12px; }
+    .sensi-top { display: flex; justify-content: space-between; font-size: 12px; font-weight: 700; margin-bottom: 5px; }
+    .sensi-num { color: var(--gold-light); }
+    .bar-track { width: 100%; height: 7px; background: #1a1c24; border-radius: 6px; overflow: hidden; }
+    .bar-fill { height: 100%; background: linear-gradient(90deg, #996515, #ffd700); border-radius: 6px; }
+    .share-box { display: flex; justify-content: space-between; align-items: center; background: #07080b; border: 1px dashed var(--gold-main); padding: 10px 12px; border-radius: 10px; margin-top: 10px; }
+    .share-code-text { font-family: monospace; font-size: 13px; font-weight: 700; color: var(--gold-light); }
+    .btn-copy { background: var(--gold-main); color: #060608; border: none; padding: 7px 12px; border-radius: 6px; font-size: 11px; font-weight: 800; cursor: pointer; }
+    .safe-footer { text-align: center; font-size: 11px; color: var(--text-muted); margin-top: 18px; line-height: 1.5; }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <div class="logo-badge"><span>BGMS</span></div>
+    <div class="app-title">BGMS</div>
+    <div class="app-subtitle">Best Gaming Mobile Sensitivity</div>
+    <div class="badges-row">
+      <span class="pill-badge pill-sync" id="syncBadge">BGMI LATEST UPDATE READY</span>
+      <span class="pill-badge pill-safe">ANTI-BAN GUIDE</span>
+    </div>
+    <a href="https://t.me/max20628" target="_blank" rel="noopener" class="tg-btn">JOIN OUR TELEGRAM CHANNEL</a>
+  </div>
+
+  <div class="gold-border-live">
+    <div class="card-inner">
+      <label class="label">1. Phone Model (Android / iOS)</label>
+      <input type="text" id="phoneModel" class="input-box" placeholder="e.g. Poco X5 5G, iPhone 15, iQOO Neo 9..." />
+
+      <div style="margin-top: 14px;">
+        <label class="label">2. Select RAM</label>
+        <div class="chip-grid" id="ramGroup">
+          <div class="chip" data-val="3" onclick="selectChip('ramGroup', this)">3 GB</div>
+          <div class="chip" data-val="4" onclick="selectChip('ramGroup', this)">4 GB</div>
+          <div class="chip" data-val="6" onclick="selectChip('ramGroup', this)">6 GB</div>
+          <div class="chip active" data-val="8" onclick="selectChip('ramGroup', this)">8 GB</div>
+          <div class="chip" data-val="12" onclick="selectChip('ramGroup', this)">12 GB</div>
+          <div class="chip" data-val="16" onclick="selectChip('ramGroup', this)">16 GB</div>
+        </div>
+      </div>
+
+      <div style="margin-top: 14px;">
+        <label class="label">3. Select Storage</label>
+        <div class="chip-grid" id="storageGroup">
+          <div class="chip" data-val="64" onclick="selectChip('storageGroup', this)">64 GB</div>
+          <div class="chip active" data-val="128" onclick="selectChip('storageGroup', this)">128 GB</div>
+          <div class="chip" data-val="256" onclick="selectChip('storageGroup', this)">256 GB</div>
+        </div>
+      </div>
+
+      <div style="margin-top: 14px;">
+        <label class="label">4. Target BGMI FPS</label>
+        <div class="chip-grid fps-grid" id="fpsGroup">
+          <div class="chip" data-val="30" onclick="selectChip('fpsGroup', this)">30 FPS</div>
+          <div class="chip" data-val="40" onclick="selectChip('fpsGroup', this)">40 FPS</div>
+          <div class="chip active" data-val="60" onclick="selectChip('fpsGroup', this)">60 FPS</div>
+          <div class="chip" data-val="90" onclick="selectChip('fpsGroup', this)">90 FPS</div>
+          <div class="chip" data-val="120" onclick="selectChip('fpsGroup', this)">120 FPS</div>
+        </div>
+      </div>
+
+      <div style="margin-top: 18px;">
+        <button type="button" class="btn-generate" onclick="generateSettings()">GENERATE PRO SETTINGS</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="resultsSection">
+    <div class="device-banner" id="deviceSummary"></div>
+    <div class="tabs">
+      <button type="button" class="tab-btn active" onclick="switchTab('gfxTab', this)">Graphics & Audio</button>
+      <button type="button" class="tab-btn" onclick="switchTab('camTab', this)">Camera & ADS</button>
+      <button type="button" class="tab-btn" onclick="switchTab('gyroTab', this)">Gyroscope</button>
+    </div>
+
+    <div id="gfxTab" class="tab-panel active">
+      <div class="gold-border-live"><div class="card-inner"><div class="label">Graphics Optimization</div><div id="gfxList"></div></div></div>
+      <div class="gold-border-live"><div class="card-inner"><div class="label">Pro Audio Settings</div><div id="audioList"></div></div></div>
+    </div>
+
+    <div id="camTab" class="tab-panel">
+      <div class="gold-border-live"><div class="card-inner"><div class="label">Camera Sensitivity</div><div id="cameraList"></div></div></div>
+      <div class="gold-border-live"><div class="card-inner"><div class="label">ADS Sensitivity</div><div id="adsList"></div></div></div>
+    </div>
+
+    <div id="gyroTab" class="tab-panel">
+      <div class="gold-border-live">
+        <div class="card-inner">
+          <div class="label">Gyroscope Sensitivity</div>
+          <div id="gyroList"></div>
+          <div class="share-box">
+            <span class="share-code-text" id="shareCodeText">7384-9102-4829-6081</span>
+            <button type="button" class="btn-copy" id="copyBtn" onclick="copyCode()">COPY CODE</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <a href="https://t.me/max20628" target="_blank" rel="noopener" class="tg-btn" style="margin-top: 6px;">GET MORE PRO CODES ON TELEGRAM</a>
+  </div>
+
+  <div class="safe-footer"><strong>Anti-Cheat Protected:</strong> BGMS modifies zero game files. Apply these values manually inside BGMI Settings.</div>
+
+  <script>
+    var cloudData = {
+      update_version: "BGMI LATEST UPDATE SYNCED",
+      share_code_prefix: "7384-9102-4829",
+      base_camera: { tpp_no_scope: 120, fpp_no_scope: 105, red_dot: 60, scope_2x: 42, scope_3x: 32, scope_4x: 24, scope_6x: 16, scope_8x: 12 },
+      base_ads: { tpp_no_scope: 115, fpp_no_scope: 100, red_dot: 55, scope_2x: 38, scope_3x: 28, scope_4x: 21, scope_6x: 14, scope_8x: 10 },
+      base_gyro: { tpp_no_scope: 360, fpp_no_scope: 350, red_dot: 330, scope_2x: 285, scope_3x: 240, scope_4x: 195, scope_6x: 115, scope_8x: 85 }
+    };
+
+    try {
+      fetch('./bgms_data.json?t=' + Date.now()).then(function(r) { return r.json(); }).then(function(d) {
+        if (d && d.base_gyro) { cloudData = d; document.getElementById('syncBadge').innerText = d.update_version || "BGMI LATEST UPDATE SYNCED"; }
+      }).catch(function() {});
+    } catch (e) {}
+
+    function selectChip(groupId, el) {
+      var chips = document.getElementById(groupId).getElementsByClassName('chip');
+      for (var i = 0; i < chips.length; i++) { chips[i].classList.remove('active'); }
+      el.classList.add('active');
+    }
+
+    function getSelectedVal(groupId) {
+      var active = document.querySelector('#' + groupId + ' .chip.active');
+      return active ? parseInt(active.getAttribute('data-val'), 10) : 60;
+    }
+
+    function switchTab(tabId, btn) {
+      var panels = document.getElementsByClassName('tab-panel');
+      for (var i = 0; i < panels.length; i++) { panels[i].classList.remove('active'); }
+      var btns = document.getElementsByClassName('tab-btn');
+      for (var j = 0; j < btns.length; j++) { btns[j].classList.remove('active'); }
+      document.getElementById(tabId).classList.add('active');
+      btn.classList.add('active');
+    }
+
+    function renderBars(containerId, obj, factor, maxScale) {
+      var labels = { tpp_no_scope: "3rd Person No Scope", fpp_no_scope: "1st Person No Scope", red_dot: "Red Dot / Holo", scope_2x: "2x Scope", scope_3x: "3x Scope", scope_4x: "4x Scope", scope_6x: "6x Scope", scope_8x: "8x Scope" };
+      var html = '';
+      for (var key in labels) {
+        var val = Math.round(obj[key] * factor);
+        var pct = Math.min(100, Math.round((val / maxScale) * 100));
+        html += '<div class="sensi-item"><div class="sensi-top"><span>' + labels[key] + '</span><span class="sensi-num">' + val + '%</span></div><div class="bar-track"><div class="bar-fill" style="width:' + pct + '%"></div></div></div>';
+      }
+      document.getElementById(containerId).innerHTML = html;
+    }
+
+    function generateSettings() {
+      var modelInput = document.getElementById('phoneModel').value;
+      var model = (modelInput && modelInput.trim()) ? modelInput.trim() : "Gaming Device";
+      var ram = getSelectedVal('ramGroup');
+      var storage = getSelectedVal('storageGroup');
+      var fps = getSelectedVal('fpsGroup');
+      var isIOS = /iphone|ipad|ios/i.test(model);
+
+      document.getElementById('deviceSummary').innerText = model.toUpperCase() + " • " + ram + "GB RAM • " + storage + "GB • " + fps + " FPS";
+      var frameRateText = fps === 120 ? "Ultra Extreme (120 FPS)" : fps === 90 ? "90 FPS" : fps === 60 ? "Extreme (60 FPS)" : fps === 40 ? "Ultra (40 FPS)" : "High (30 FPS)";
+      var graphicsQuality = (ram >= 8 && fps >= 60) ? "Smooth (Competitive)" : "Smooth (Zero Lag)";
+      var antiAliasing = (ram >= 8 && !isIOS) ? "2x (Balanced)" : isIOS ? "2x (Metal Optimized)" : "Close (Save FPS)";
+      var audioQuality = (ram >= 6 && storage >= 128) ? "Ultra" : "High";
+
+      document.getElementById('gfxList').innerHTML =
+        '<div class="stat-row"><span>Graphics</span><span class="stat-val">' + graphicsQuality + '</span></div>' +
+        '<div class="stat-row"><span>Frame Rate</span><span class="stat-val">' + frameRateText + '</span></div>' +
+        '<div class="stat-row"><span>Style</span><span class="stat-val">Colorful</span></div>' +
+        '<div class="stat-row"><span>Anti-Aliasing</span><span class="stat-val">' + antiAliasing + '</span></div>' +
+        '<div class="stat-row"><span>Shadows</span><span class="stat-val">Disable</span></div>';
+
+      document.getElementById('audioList').innerHTML =
+        '<div class="stat-row"><span>Sound Quality</span><span class="stat-val">' + audioQuality + '</span></div>' +
+        '<div class="stat-row"><span>Master Volume</span><span class="stat-val">100%</span></div>' +
+        '<div class="stat-row"><span>SFX (Footsteps)</span><span class="stat-val">95%</span></div>';
+
+      var factor = 1.0;
+      if (fps <= 40) factor += 0.08;
+      if (fps >= 90) factor -= 0.04;
+      if (ram <= 4) factor += 0.05;
+      if (isIOS) factor -= 0.03;
+
+      renderBars('cameraList', cloudData.base_camera, factor, 300);
+      renderBars('adsList', cloudData.base_ads, factor, 300);
+      renderBars('gyroList', cloudData.base_gyro, factor, 400);
+
+      document.getElementById('shareCodeText').innerText = cloudData.share_code_prefix + "-" + fps + ram + storage.toString().charAt(0);
+      var resBox = document.getElementById('resultsSection');
+      resBox.style.display = 'block';
+      window.scrollTo({ top: resBox.offsetTop - 12, behavior: 'smooth' });
+    }
+
+    function copyCode() {
+      var code = document.getElementById('shareCodeText').innerText;
+      var btn = document.getElementById('copyBtn');
+      if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(code).catch(function() {}); }
+      var temp = document.createElement('textarea');
+      temp.value = code;
+      document.body.appendChild(temp);
+      temp.select();
+      try { document.execCommand('copy'); } catch (e) {}
+      document.body.removeChild(temp);
+      btn.innerText = "COPIED!";
+      setTimeout(function() { btn.innerText = "COPY CODE"; }, 2000);
+    }
+
+    if ('serviceWorker' in navigator) { navigator.serviceWorker.register('./sw.js').catch(function() {}); }
+  </script>
+</body>
+</html>
